@@ -1,0 +1,13 @@
+{
+  "scripts": {
+    "dev": "tsx src/local/dev-server.ts",
+    "typecheck": "tsc --noEmit",
+    "invoke:health": "cross-env AWS_ACCESS_KEY_ID=local AWS_SECRET_ACCESS_KEY=local osls invoke local --function health",
+    "invoke:rate": "cross-env AWS_ACCESS_KEY_ID=local AWS_SECRET_ACCESS_KEY=local osls invoke local --function getRate --path events/get-rate.json",
+    "invoke:rates": "cross-env AWS_ACCESS_KEY_ID=local AWS_SECRET_ACCESS_KEY=local osls invoke local --function listRates --path events/list-rates.json",
+    "package": "cross-env AWS_ACCESS_KEY_ID=local AWS_SECRET_ACCESS_KEY=local osls package --stage dev",
+    "deploy": "osls deploy --stage dev",
+    "info": "osls info --stage dev",
+    "remove": "osls remove --stage dev"
+  }
+}
