@@ -9,5 +9,8 @@
     "deploy": "osls deploy --stage dev",
     "info": "osls info --stage dev",
     "remove": "osls remove --stage dev"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16"
   }
 }
