@@ -17,6 +17,17 @@ CREATE TABLE IF NOT EXISTS orders (
   created_at      timestamptz NOT NULL DEFAULT now(),
   updated_at      timestamptz NOT NULL DEFAULT now()
 );
+
+-- STAGE 4: events waiting to be published, written in the SAME transaction as the order.
+CREATE TABLE IF NOT EXISTS outbox (
+  id            uuid PRIMARY KEY,           -- the event id
+  topic         text        NOT NULL,
+  msg_key       text        NOT NULL,
+  payload       jsonb       NOT NULL,
+  created_at    timestamptz NOT NULL DEFAULT now(),
+  published_at  timestamptz                 -- NULL = not sent to Kafka yet
+);
+CREATE INDEX IF NOT EXISTS outbox_unpublished ON outbox (created_at) WHERE published_at IS NULL;
 `;
 
 @Injectable()
